@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/csp-script-hashes.mjs",
+    "build": "astro build && node scripts/inject-legacy-redirects.mjs && node scripts/csp-script-hashes.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "deploy": "npm run build && wrangler deploy",
