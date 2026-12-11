@@ -5,7 +5,9 @@
 	"compatibility_date": "2026-07-23",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
-		"not_found_handling": "404-page"
+		"not_found_handling": "404-page",
+		// Let public/_redirects and Astro handle slashes; avoid asset-layer 308 before _redirects.
+		"html_handling": "none"
 	},
 	"kv_namespaces": [
 		{
