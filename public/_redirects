@@ -13,6 +13,20 @@
 /platform / 301
 /platform/ / 301
 
+# Retired routes (mirror astro.config redirects; both slash forms).
+/partnerships /contact/ 301
+/partnerships/ /contact/ 301
+/support /contact/ 301
+/support/ /contact/ 301
+/news / 301
+/news/ / 301
+/legal/acceptable-use /legal/terms/ 301
+/legal/acceptable-use/ /legal/terms/ 301
+/legal/security /legal/privacy/ 301
+/legal/security/ /legal/privacy/ 301
+/legal/cookies /legal/privacy/ 301
+/legal/cookies/ /legal/privacy/ 301
+
 # Legacy audience URLs (unified solutions page).
 /solutions/startups /solutions/ 301
 /solutions/startups/ /solutions/ 301
