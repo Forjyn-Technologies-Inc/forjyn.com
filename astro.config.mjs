@@ -25,10 +25,7 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
-			filter: (page) =>
-				!page.includes('/404') &&
-				!page.endsWith('/signup/') &&
-				!page.endsWith('/signup'),
+			filter: (page) => !page.includes('/404'),
 		}),
 	],
 	vite: {

@@ -1,11 +1,13 @@
 # Help crawlers that request /sitemap.xml find the Astro-generated index.
 /sitemap.xml /sitemap-index.xml 301
 
-# App auth lives on the product host.
+# App auth and signup live on the product host.
 /login https://app.forjyn.com/login 301
 /login/ https://app.forjyn.com/login 301
 /forgot-password https://app.forjyn.com/login 301
 /forgot-password/ https://app.forjyn.com/login 301
+/signup https://app.forjyn.com/register 301
+/signup/ https://app.forjyn.com/register 301
 
 # Retired marketing pages.
 /about / 301
