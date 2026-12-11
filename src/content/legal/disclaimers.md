@@ -23,6 +23,6 @@ Availability and implementation of Platform features, including identity verific
 
 While Forjyn implements commercially reasonable administrative, technical, and organizational safeguards designed to protect Platform information, no technology, network, or security control can eliminate every possible risk. Users remain responsible for maintaining the confidentiality of their account credentials, implementing appropriate internal security practices, controlling access to confidential information, and using the Platform in accordance with applicable laws and the Platform's Terms of Service.
 
-Your access to and use of this website and the Forjyn Platform is governed by the applicable [Terms of Service](/legal/terms) and [Privacy Policy](/legal/privacy), which should be read together with this Disclaimer.
+Your access to and use of this website and the Forjyn Platform is governed by the applicable [Terms of Service](/legal/terms/) and [Privacy Policy](/legal/privacy/), which should be read together with this Disclaimer.
 
 If you have any questions regarding this Disclaimer, please contact **Forjyn Technologies Inc.** at [legal@forjyn.com](mailto:legal@forjyn.com).

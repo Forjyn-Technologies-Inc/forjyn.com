@@ -5,27 +5,27 @@ export interface NavLink {
 
 export const primaryNav: NavLink[] = [
 	{ label: 'Home', href: '/' },
-	{ label: 'Solutions', href: '/solutions' },
-	{ label: 'Pricing', href: '/pricing' },
-	{ label: 'Contact', href: '/contact' },
+	{ label: 'Solutions', href: '/solutions/' },
+	{ label: 'Pricing', href: '/pricing/' },
+	{ label: 'Contact', href: '/contact/' },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
 	{
 		title: 'Solutions',
 		links: [
-			{ label: 'For Startups', href: '/solutions#startups' },
-			{ label: 'For Investors', href: '/solutions#investors' },
-			{ label: 'For Ecosystem Partners', href: '/solutions#ecosystem' },
-			{ label: 'For Service Providers', href: '/solutions#service-providers' },
+			{ label: 'For Startups', href: '/solutions/#startups' },
+			{ label: 'For Investors', href: '/solutions/#investors' },
+			{ label: 'For Ecosystem Partners', href: '/solutions/#ecosystem' },
+			{ label: 'For Service Providers', href: '/solutions/#service-providers' },
 		],
 	},
 	{
 		title: 'Company',
 		links: [
-			{ label: 'Contact', href: '/contact' },
-			{ label: 'Book a Demo', href: '/contact#demo' },
-			{ label: 'Careers', href: '/careers' },
+			{ label: 'Contact', href: '/contact/' },
+			{ label: 'Book a Demo', href: '/contact/#demo' },
+			{ label: 'Careers', href: '/careers/' },
 		],
 	},
 	{
@@ -38,10 +38,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
 	{
 		title: 'Legal',
 		links: [
-			{ label: 'Privacy Policy', href: '/legal/privacy' },
-			{ label: 'Terms of Use', href: '/legal/terms' },
-			{ label: 'Disclaimers', href: '/legal/investment-disclaimer' },
-			{ label: 'Accessibility', href: '/legal/accessibility' },
+			{ label: 'Privacy Policy', href: '/legal/privacy/' },
+			{ label: 'Terms of Use', href: '/legal/terms/' },
+			{ label: 'Disclaimers', href: '/legal/investment-disclaimer/' },
+			{ label: 'Accessibility', href: '/legal/accessibility/' },
 		],
 	},
 ];

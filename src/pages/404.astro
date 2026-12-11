@@ -6,7 +6,7 @@ const description =
 	'The page may have moved, the link may have expired, or the address may be incorrect.';
 ---
 
-<BaseLayout title={title} description={description} noindex>
+<BaseLayout title={title} description={description} noindex omitCanonical>
 	<section class="relative overflow-hidden bg-midnight py-24 text-cloud sm:py-32">
 		<div class="pointer-events-none absolute inset-0 bg-hero-glow" aria-hidden="true"></div>
 		<div class="container-page relative text-center">
@@ -25,7 +25,7 @@ const description =
 					<a href="https://app.forjyn.com/login" class="btn-secondary-on-dark">Log In</a>
 				</div>
 				<p class="mt-5 text-sm text-slate">
-					<a href="/contact" class="font-medium text-emerald underline-offset-4 hover:underline"
+					<a href="/contact/" class="font-medium text-emerald underline-offset-4 hover:underline"
 						>Contact Support</a
 					>
 				</p>

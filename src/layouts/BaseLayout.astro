@@ -24,6 +24,8 @@ interface Props {
 	canonicalPath?: string;
 	/** When true, ask crawlers not to index this page. */
 	noindex?: boolean;
+	/** When true, omit the canonical link element (e.g. 404). */
+	omitCanonical?: boolean;
 	/** ISO date (YYYY-MM-DD) for E-E-A-T freshness. */
 	datePublished?: string;
 	dateModified?: string;
@@ -35,6 +37,7 @@ const {
 	ogImage = defaultSeo.ogImagePath,
 	canonicalPath,
 	noindex = false,
+	omitCanonical = false,
 	datePublished = defaultSeo.datePublished,
 	dateModified = defaultSeo.dateModified,
 } = Astro.props;
@@ -61,7 +64,7 @@ const webPageJsonLd = buildWebPageJsonLd({
 		<meta name="description" content={description} />
 		<meta name="author" content={defaultSeo.authorName} />
 		<meta name="robots" content={robotsContent} />
-		<link rel="canonical" href={canonical} />
+		{!omitCanonical && <link rel="canonical" href={canonical} />}
 
 		<meta property="og:site_name" content="Forjyn Technologies" />
 		<meta property="og:locale" content="en_CA" />

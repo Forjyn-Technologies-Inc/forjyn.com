@@ -32,8 +32,12 @@ export function absoluteUrl(path = '/'): string {
 export function toCanonicalPath(pathname: string): string {
 	if (pathname === '/' || pathname === '') return '/';
 	const withLeading = pathname.startsWith('/') ? pathname : `/${pathname}`;
-	const trimmed = withLeading.replace(/\/+$/, '');
-	return trimmed === '' ? '/' : trimmed;
+	const withoutTrailing = withLeading.replace(/\/+$/, '');
+	const lastSegment = withoutTrailing.split('/').pop() ?? '';
+	if (lastSegment.includes('.')) {
+		return withoutTrailing === '' ? '/' : withoutTrailing;
+	}
+	return withoutTrailing === '' ? '/' : `${withoutTrailing}/`;
 }
 
 export const organizationJsonLd = {

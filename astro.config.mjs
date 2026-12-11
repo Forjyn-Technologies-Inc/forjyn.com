@@ -8,6 +8,7 @@ import { siteOrigin } from './src/lib/site/seo.ts';
 // https://astro.build/config
 export default defineConfig({
 	site: siteOrigin,
+	trailingSlash: 'always',
 	adapter: cloudflare({
 		// Keep static page prerender on Node; API routes still run on Workers.
 		prerenderEnvironment: 'node',
@@ -17,13 +18,14 @@ export default defineConfig({
 	}),
 	redirects: {
 		'/news': '/',
-		'/partnerships': '/contact',
-		'/support': '/contact',
-		'/legal/acceptable-use': '/legal/terms',
-		'/legal/security': '/legal/privacy',
-		'/legal/cookies': '/legal/privacy',
+		'/partnerships': '/contact/',
+		'/support': '/contact/',
+		'/legal/acceptable-use': '/legal/terms/',
+		'/legal/security': '/legal/privacy/',
+		'/legal/cookies': '/legal/privacy/',
 	},
 	build: {
+		format: 'directory',
 		// Inline CSS into <style> to eliminate the render-blocking stylesheet round-trip.
 		// Tailwind + latin font faces stay modest; marketing pages benefit more than they pay in HTML size.
 		inlineStylesheets: 'always',

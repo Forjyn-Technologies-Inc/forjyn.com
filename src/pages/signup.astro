@@ -18,7 +18,7 @@ const roles = [
 		contactRole: 'Startup',
 		body: 'Build your company profile, showcase your opportunity, receive intelligent platform insights, connect with investors, and manage due diligence.',
 		cta: 'Join as a Startup',
-		href: '/signup?role=startup#continue',
+		href: '/signup/?role=startup#continue',
 	},
 	{
 		id: 'investor',
@@ -26,7 +26,7 @@ const roles = [
 		contactRole: 'Investor',
 		body: 'Discover startups, personalize your deal flow, manage opportunities, collaborate during due diligence, and track investment activity.',
 		cta: 'Join as an Investor',
-		href: '/signup?role=investor#continue',
+		href: '/signup/?role=investor#continue',
 	},
 	{
 		id: 'ecosystem',
@@ -34,7 +34,7 @@ const roles = [
 		contactRole: 'Ecosystem Partner',
 		body: 'Support startups, manage referrals, coordinate programs and events, and strengthen your innovation community.',
 		cta: 'Join as an Ecosystem Partner',
-		href: '/signup?role=ecosystem#continue',
+		href: '/signup/?role=ecosystem#continue',
 		note: 'Forjyn may require approval or an invitation for certain ecosystem partner accounts.',
 	},
 ] as const;
@@ -181,9 +181,9 @@ const selected = roles.find((role) => role.id === selectedRole);
 				</p>
 				<p class="mt-4 text-xs leading-relaxed text-slate">
 					By submitting interest, you agree to the Forjyn{' '}
-					<a href="/legal/terms" class="underline-offset-2 hover:underline">Terms of Use</a>
+					<a href="/legal/terms/" class="underline-offset-2 hover:underline">Terms of Use</a>
 					{' '}and{' '}
-					<a href="/legal/privacy" class="underline-offset-2 hover:underline">Privacy Policy</a>.
+					<a href="/legal/privacy/" class="underline-offset-2 hover:underline">Privacy Policy</a>.
 				</p>
 				<p class="mt-2 text-xs leading-relaxed text-slate">
 					Investor access to certain opportunities may be subject to identity verification,
