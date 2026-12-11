@@ -16,14 +16,7 @@ export default defineConfig({
 		// Without this, logo WebPs stayed 192×192 while rendering at 32px.
 		imageService: 'compile',
 	}),
-	redirects: {
-		'/news': '/',
-		'/partnerships': '/contact/',
-		'/support': '/contact/',
-		'/legal/acceptable-use': '/legal/terms/',
-		'/legal/security': '/legal/privacy/',
-		'/legal/cookies': '/legal/privacy/',
-	},
+	// Retired-path redirects live in public/_redirects (and worker inject for slashless).
 	build: {
 		format: 'directory',
 		// Inline CSS into <style> to eliminate the render-blocking stylesheet round-trip.
