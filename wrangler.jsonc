@@ -6,8 +6,10 @@
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
 		"not_found_handling": "404-page",
-		// Let public/_redirects and Astro handle slashes; avoid asset-layer 308 before _redirects.
-		"html_handling": "none"
+		// Match Astro `trailingSlash: 'always'`; serve */index.html for / and trailing-slash URLs.
+		"html_handling": "force-trailing-slash",
+		// Slashless legacy 301s live in the Worker (inject-legacy-redirects.mjs); run before asset 308s.
+		"run_worker_first": true
 	},
 	"kv_namespaces": [
 		{
