@@ -33,6 +33,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
 		links: [
 			{ label: 'Sign Up', href: 'https://app.forjyn.com/register' },
 			{ label: 'Log In', href: 'https://app.forjyn.com/login' },
+			{ label: 'Help Center', href: 'https://help.forjyn.com/' },
 		],
 	},
 	{
