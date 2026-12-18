@@ -6,30 +6,14 @@ import { FormValidationError } from '../../lib/mail/fieldValidation';
 import { parseContactForm } from '../../lib/mail/parseContactForm';
 import { sendContactEmail } from '../../lib/mail/sendContactEmail';
 import { enforceRateLimit } from '../../lib/rateLimit';
+import { isAllowedRequestOrigin } from '../../lib/security/allowedOrigins';
 import { verifyTurnstileToken } from '../../lib/turnstile';
 
 const PUBLIC_ERROR =
 	'Unable to send your message. Please try again or email sales@forjyn.com.';
 
-/** Explicit origins only — no wildcard subdomains. */
-const ALLOWED_ORIGINS = new Set([
-	'https://forjyn.com',
-	'https://www.forjyn.com',
-	'https://forjyn.shrill-thunder-fbe6.workers.dev',
-	'http://localhost:4321',
-	'http://127.0.0.1:4321',
-	'http://localhost:8787',
-	'http://127.0.0.1:8787',
-]);
-
 const RATE_LIMIT = 5;
 const RATE_WINDOW_SEC = 15 * 60;
-
-function isAllowedOrigin(request: Request): boolean {
-	const origin = request.headers.get('Origin');
-	if (!origin) return false;
-	return ALLOWED_ORIGINS.has(origin);
-}
 
 function clientIp(request: Request, clientAddress?: string): string {
 	return (
@@ -52,7 +36,7 @@ function json(body: Record<string, unknown>, status: number, extraHeaders?: Head
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
 	try {
-		if (!isAllowedOrigin(request)) {
+		if (!isAllowedRequestOrigin(request.headers.get('Origin'), env)) {
 			return json({ ok: false, error: 'Forbidden origin.' }, 403);
 		}
 

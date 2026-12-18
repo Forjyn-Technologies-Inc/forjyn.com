@@ -1,14 +1,7 @@
 import { readEnv, type EnvBag } from './config';
+import { getAllowedTurnstileHostnames } from './security/allowedOrigins';
 
 export const TURNSTILE_ACTION = 'turnstile-spin-v2';
-
-const ALLOWED_HOSTNAMES = new Set([
-	'forjyn.com',
-	'www.forjyn.com',
-	'localhost',
-	'127.0.0.1',
-	'forjyn.shrill-thunder-fbe6.workers.dev',
-]);
 
 type SiteverifyResponse = {
 	success?: boolean;
@@ -51,7 +44,9 @@ export async function verifyTurnstileToken(input: {
 
 	// Bind verification to this integration's widget action + expected hostnames.
 	if (result.action !== TURNSTILE_ACTION) return false;
-	if (!result.hostname || !ALLOWED_HOSTNAMES.has(result.hostname)) return false;
+	if (!result.hostname || !getAllowedTurnstileHostnames(input.runtimeEnv).has(result.hostname)) {
+		return false;
+	}
 
 	return true;
 }

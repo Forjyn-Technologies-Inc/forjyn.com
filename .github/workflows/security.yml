@@ -1,0 +1,60 @@
+name: Security
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4.1.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+
+      - name: Dependency audit (full)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify CSP and JSON-LD script hashes in _headers
+        run: |
+          test -f dist/client/_headers
+          grep -q 'Content-Security-Policy:' dist/client/_headers
+          grep -q "'sha256-" dist/client/_headers
+          if grep -q "script-src[^;]*'unsafe-inline'" dist/client/_headers; then
+            echo "script-src must not include unsafe-inline"
+            exit 1
+          fi

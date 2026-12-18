@@ -70,9 +70,13 @@ export function assertRole(value: string): string {
 export function assertSubject(value: string): string {
 	const trimmed = requireLength(value, FIELD_LIMITS.subject, 'Subject');
 	if ((contactSubjects as readonly string[]).includes(trimmed)) return trimmed;
-	// Signup express-interest subjects are generated server-side in the page markup.
-	if (/^Account interest — .{1,120}$/u.test(trimmed)) return trimmed;
 	throw new FormValidationError('Please select a valid subject.');
+}
+
+/** Server-constructed subject for account-interest flows (not accepted from free-text `subject`). */
+export function buildAccountInterestSubject(productLabel: string): string {
+	const label = requireLength(productLabel, 120, 'Product');
+	return `Account interest — ${label}`;
 }
 
 export function assertOrgType(value: string): string {
