@@ -1,0 +1,13 @@
+---
+/** Google Tag Manager container — one instance site-wide via BaseLayout. */
+const GTM_ID = 'GTM-KS4KLSSD';
+---
+
+<script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}></script>
+<script is:inline>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+</script>

@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CloudflareWebAnalytics from '../components/CloudflareWebAnalytics.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
 import {
 	absoluteUrl,
 	buildWebPageJsonLd,
@@ -57,6 +58,7 @@ const webPageJsonLd = buildWebPageJsonLd({
 <!doctype html>
 <html lang="en-CA">
 	<head>
+		<GoogleTagManager />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
