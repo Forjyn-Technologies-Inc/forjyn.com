@@ -13,12 +13,30 @@ interface Props {
 	seoTitle: string;
 	seoDescription: string;
 	noindex?: boolean;
+	/** ISO date for schema.org freshness (defaults to site-wide values). */
+	datePublished?: string;
+	dateModified?: string;
 }
 
-const { eyebrow, title, lede, seoTitle, seoDescription, noindex = false } = Astro.props;
+const {
+	eyebrow,
+	title,
+	lede,
+	seoTitle,
+	seoDescription,
+	noindex = false,
+	datePublished,
+	dateModified,
+} = Astro.props;
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} noindex={noindex}>
+<BaseLayout
+	title={seoTitle}
+	description={seoDescription}
+	noindex={noindex}
+	datePublished={datePublished}
+	dateModified={dateModified}
+>
 	<PageHero eyebrow={eyebrow} title={title} lede={lede}>
 		<slot name="actions" slot="actions" />
 	</PageHero>

@@ -2,6 +2,7 @@
 import type { MarkdownInstance } from 'astro';
 import InfoPage from '../../components/sections/InfoPage.astro';
 import { legalPages, getLegalPage } from '../../data/legalPages';
+import { parseDisplayDateToIso } from '../../lib/site/seo';
 
 type LegalFrontmatter = {
 	title: string;
@@ -39,6 +40,7 @@ interface Props {
 }
 
 const { frontmatter, Content } = Astro.props;
+const legalDateIso = parseDisplayDateToIso(frontmatter.updated);
 
 if (!getLegalPage(Astro.params.slug ?? '')) {
 	throw new Error(`Unknown legal page: ${Astro.params.slug}`);
@@ -51,6 +53,8 @@ if (!getLegalPage(Astro.params.slug ?? '')) {
 	lede={`Last updated: ${frontmatter.updated}`}
 	seoTitle={frontmatter.seoTitle}
 	seoDescription={frontmatter.seoDescription}
+	datePublished={legalDateIso}
+	dateModified={legalDateIso}
 >
 	<div class="legal-doc">
 		<Content />

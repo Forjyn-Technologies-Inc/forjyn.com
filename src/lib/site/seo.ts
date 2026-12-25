@@ -29,6 +29,13 @@ export function absoluteUrl(path = '/'): string {
 	return `${siteOrigin}${normalized}`;
 }
 
+/** Parse display dates from legal frontmatter (e.g. "July 27, 2026") to ISO YYYY-MM-DD. */
+export function parseDisplayDateToIso(display: string): string | undefined {
+	const parsed = Date.parse(display);
+	if (Number.isNaN(parsed)) return undefined;
+	return new Date(parsed).toISOString().slice(0, 10);
+}
+
 export function toCanonicalPath(pathname: string): string {
 	if (pathname === '/' || pathname === '') return '/';
 	const withLeading = pathname.startsWith('/') ? pathname : `/${pathname}`;
@@ -47,7 +54,7 @@ export const organizationJsonLd = {
 	url: siteOrigin,
 	logo: absoluteUrl('/web-app-manifest-192x192.png'),
 	email: 'info@forjyn.com',
-	sameAs: [] as string[],
+	sameAs: ['https://www.linkedin.com/company/forjyn'] as const,
 	description: defaultSeo.description,
 } as const;
 

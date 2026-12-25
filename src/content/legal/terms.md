@@ -1,7 +1,7 @@
 ---
-title: "Terms of Service"
-seoTitle: "Terms of Service | Forjyn Technologies"
-seoDescription: "Read the Forjyn Technologies Terms of Service governing access to the website, mobile apps, and platform."
+title: "Terms of Use"
+seoTitle: "Terms of Use | Forjyn Technologies"
+seoDescription: "Read the Forjyn Technologies Terms of Use governing access to the website, mobile apps, and platform."
 updated: "July 27, 2026"
 ---
 
