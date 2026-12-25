@@ -9,6 +9,24 @@
 /signup https://app.forjyn.com/register 301
 /signup/ https://app.forjyn.com/register 301
 
+# Marketing short links (LinkedIn and campaigns).
+/join https://app.forjyn.com/register?utm_source=linkedin&utm_medium=social&utm_campaign=join 301
+/join/ https://app.forjyn.com/register?utm_source=linkedin&utm_medium=social&utm_campaign=join 301
+/start https://app.forjyn.com/register?utm_source=linkedin&utm_medium=company_page&utm_campaign=start 301
+/start/ https://app.forjyn.com/register?utm_source=linkedin&utm_medium=company_page&utm_campaign=start 301
+/vc https://app.forjyn.com/register?utm_source=linkedin&utm_medium=social&utm_campaign=vc 301
+/vc/ https://app.forjyn.com/register?utm_source=linkedin&utm_medium=social&utm_campaign=vc 301
+/grow https://app.forjyn.com/register?utm_source=linkedin&utm_medium=social&utm_campaign=grow 301
+/grow/ https://app.forjyn.com/register?utm_source=linkedin&utm_medium=social&utm_campaign=grow 301
+/check https://forjyn.com/contact/#demo 301
+/check/ https://forjyn.com/contact/#demo 301
+/play https://forjyn.com/contact/?utm_campaign=growth-partnership-playbook#demo 301
+/play/ https://forjyn.com/contact/?utm_campaign=growth-partnership-playbook#demo 301
+/deals https://forjyn.com/contact/?utm_campaign=quarterly-deal-flow-sample#demo 301
+/deals/ https://forjyn.com/contact/?utm_campaign=quarterly-deal-flow-sample#demo 301
+/live https://www.linkedin.com/company/forjyn/events/ 301
+/live/ https://www.linkedin.com/company/forjyn/events/ 301
+
 # Retired marketing pages.
 /about / 301
 /about/ / 301
